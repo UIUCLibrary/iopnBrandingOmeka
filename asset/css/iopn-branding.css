@@ -1,0 +1,408 @@
+/**
+ * IOPN Branding: university header and footer.
+ *
+ * Every rule is scoped to .iopn-brand, the wrapper the module inserts around
+ * its own markup, so nothing here can restyle the active theme or Omeka S.
+ * Defensive resets on our own elements keep theme rules for bare elements
+ * (a, ul, h2, p, address...) from leaking in.
+ */
+
+.iopn-brand {
+	/* Toolkit variables normally provided by the global toolkit stylesheet,
+	   which this plugin does not load. Declared here, not on :root, so they
+	   only reach the plugin's markup and the components' shadow trees. */
+	--ilw-link--focus-background-color: var(--il-arches-lighter-3, #a6d7eb);
+	--ilw-link--focus-color: var(--il-blue, #13294b);
+	--ilw-link--focus-outline: solid var(--il-blue, #13294b) 1px;
+	--ilw-margin--side: max(30px, calc(50cqw - 570px));
+	--iopn-brand-font: var(--il-font-sans, "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+	--iopn-brand-blue: var(--il-blue, #13294b);
+	--iopn-brand-orange: var(--il-orange, #ff5f05);
+	--iopn-brand-altgeld: var(--il-altgeld, #c84113);
+	--iopn-brand-side: max(30px, calc(50% - 570px));
+
+	display: block;
+	position: relative;
+	margin: 0;
+	padding: 0;
+	clear: both;
+	font-family: var(--iopn-brand-font);
+	font-size: 16px;
+	line-height: 1.5;
+	text-align: left;
+}
+
+.iopn-brand *,
+.iopn-brand *::before,
+.iopn-brand *::after {
+	box-sizing: border-box;
+}
+
+.iopn-brand :where(p, ul, li, h2, address, nav, header, footer) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+	list-style: none;
+}
+
+/* The components size some text in rem; pin the inherited base so themes that
+   change the root font size don't shrink the header or footer. */
+.iopn-brand ilw-header,
+.iopn-brand ilw-footer {
+	font-size: 16px;
+}
+
+/* IOPN menu links in ilw-footer's freeform area: keep theme link colours out. */
+.iopn-brand ilw-footer .iopn-brand__footer-menus a,
+.iopn-brand ilw-footer .iopn-brand__footer-menus a:visited {
+	color: var(--iopn-brand-blue);
+}
+
+.iopn-brand ilw-footer .iopn-brand__footer-menus a:hover {
+	color: var(--iopn-brand-altgeld);
+}
+
+/* Unit and site names in ilw-header's slots: keep theme link colours out. */
+.iopn-brand ilw-header [slot="primary-unit"],
+.iopn-brand ilw-header [slot="site-name"] {
+	color: var(--iopn-brand-blue);
+	text-decoration: none;
+}
+
+.iopn-brand ilw-header [slot="primary-unit"]:hover,
+.iopn-brand ilw-header [slot="site-name"]:hover,
+.iopn-brand ilw-header [slot="primary-unit"]:focus,
+.iopn-brand ilw-header [slot="site-name"]:focus {
+	color: var(--iopn-brand-altgeld);
+	text-decoration: underline;
+}
+
+/* IOPN wordmark (full colour, for the white header) used as the site name.
+   images/iopn-wordmark-white.svg is the version for dark backgrounds. */
+.iopn-brand .iopn-brand__site-mark {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: 30px;
+	margin: 6px 0 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	vertical-align: top;
+}
+
+/* Keep the university footer at the bottom of short pages. Applies only to
+   pages the module injected a footer into. */
+body:has(> .iopn-brand--footer) {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+body > .iopn-brand--footer {
+	margin-top: auto;
+}
+
+/* IOPN link columns, inside ilw-footer's freeform area or the hand-coded footer. */
+.iopn-brand .iopn-brand__footer-menus {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0 32px;
+}
+
+@media (min-width: 600px) {
+	.iopn-brand .iopn-brand__footer-menus {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * Header
+ *
+ * In toolkit mode ilw-header draws the Block I, the wordmark and the layout;
+ * only the slotted unit and site names are ours to style. The hand-coded
+ * header below (static mode, and the <noscript> copy) reproduces the
+ * component's compact header: an 8px orange rule, a 44x51 block I hanging
+ * over it, a 379px wordmark, a 63px first row, and the identity in the second
+ * row 20px below it. Keep these in step with the component if it moves.
+ * ------------------------------------------------------------------ */
+
+.iopn-brand .iopn-brand__inner {
+	padding-left: var(--iopn-brand-side);
+	padding-right: var(--iopn-brand-side);
+}
+
+.iopn-brand .iopn-brand__header {
+	background: #fff;
+	color: var(--iopn-brand-blue);
+	border-top: 8px solid var(--iopn-brand-orange);
+	border-bottom: 2px solid #e8e9eb;
+}
+
+.iopn-brand .iopn-brand__header-inner {
+	display: flex;
+	flex-direction: column;
+	padding-bottom: 20px;
+}
+
+.iopn-brand .iopn-brand__illinois {
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+	width: max-content;
+	max-width: 100%;
+	height: 63px;
+	margin-top: -8px;
+	color: var(--iopn-brand-blue);
+	text-decoration: none;
+}
+
+.iopn-brand .iopn-brand__block-i {
+	display: block;
+	flex: none;
+	width: 44px;
+	height: 51px;
+	padding: 10px 11px;
+	background: var(--iopn-brand-blue);
+}
+
+.iopn-brand .iopn-brand__block-i svg {
+	display: block;
+	width: 22px;
+	height: 31px;
+}
+
+.iopn-brand .iopn-brand__block-i-outline {
+	fill: #fff;
+}
+
+.iopn-brand .iopn-brand__block-i-fill {
+	fill: var(--iopn-brand-orange);
+}
+
+.iopn-brand .iopn-brand__wordmark {
+	display: block;
+	width: 379px;
+	max-width: calc(100vw - 44px - 11px - 2 * 30px);
+	height: 11px;
+	margin-top: 21px;
+}
+
+.iopn-brand .iopn-brand__wordmark svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.iopn-brand .iopn-brand__illinois:hover .iopn-brand__wordmark,
+.iopn-brand .iopn-brand__illinois:focus .iopn-brand__wordmark {
+	color: var(--iopn-brand-altgeld);
+	text-decoration: underline;
+}
+
+.iopn-brand .iopn-brand__identity {
+	display: flex;
+	flex-direction: column;
+	padding-left: 55px;
+}
+
+.iopn-brand .iopn-brand__primary-unit,
+.iopn-brand .iopn-brand__site-name {
+	color: var(--iopn-brand-blue);
+	text-decoration: none;
+	width: max-content;
+	max-width: 100%;
+}
+
+.iopn-brand .iopn-brand__primary-unit {
+	font: 400 18px/24px var(--iopn-brand-font);
+}
+
+.iopn-brand .iopn-brand__site-name {
+	font: 700 24px/30px var(--iopn-brand-font);
+}
+
+.iopn-brand .iopn-brand__primary-unit:hover,
+.iopn-brand .iopn-brand__site-name:hover {
+	color: var(--iopn-brand-altgeld);
+	text-decoration: underline;
+}
+
+@media (max-width: 599px) {
+	.iopn-brand .iopn-brand__identity {
+		padding-left: 0;
+	}
+}
+
+/* ---------------------------------------------------------------------
+ * Hand-coded footer (static mode, and <noscript> fallback)
+ * ------------------------------------------------------------------ */
+
+.iopn-brand .iopn-brand__footer {
+	display: block;
+}
+
+.iopn-brand .iopn-brand__footer a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.iopn-brand .iopn-brand__footer a:hover {
+	text-decoration-thickness: 2px;
+}
+
+.iopn-brand .iopn-brand__footer-unit {
+	padding: 40px 0;
+	background: #fff;
+	color: var(--iopn-brand-blue);
+	border-top: 2px solid #e8e9eb;
+}
+
+.iopn-brand .iopn-brand__footer-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 32px;
+}
+
+@media (min-width: 930px) {
+	.iopn-brand .iopn-brand__footer-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	}
+}
+
+.iopn-brand .iopn-brand__footer-site-name {
+	font: 700 24px/30px var(--iopn-brand-font);
+}
+
+.iopn-brand .iopn-brand__footer-site-name a {
+	text-decoration: none;
+}
+
+.iopn-brand .iopn-brand__footer-site-name a:hover {
+	text-decoration: underline;
+}
+
+.iopn-brand .iopn-brand__social {
+	margin-top: 16px;
+}
+
+.iopn-brand .iopn-brand__social ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}
+
+.iopn-brand .iopn-brand__address {
+	margin-top: 24px;
+	font: 400 18px/30px var(--iopn-brand-font);
+}
+
+.iopn-brand .iopn-brand__address p {
+	margin: 0;
+}
+
+.iopn-brand .iopn-brand__footer-menu {
+	margin-bottom: 32px;
+}
+
+.iopn-brand .iopn-brand__footer-menu h2,
+.iopn-brand .iopn-brand__campus-section h2 {
+	font: 700 20px/25px var(--iopn-brand-font);
+	padding-bottom: 4px;
+	border-bottom: 1px solid currentColor;
+}
+
+.iopn-brand .iopn-brand__footer-menu li,
+.iopn-brand .iopn-brand__campus-section li {
+	margin-top: 12px;
+	font: 400 18px/25px var(--iopn-brand-font);
+}
+
+.iopn-brand .iopn-brand__footer-menu a,
+.iopn-brand .iopn-brand__campus-section a {
+	text-decoration: none;
+}
+
+.iopn-brand .iopn-brand__footer-menu a:hover,
+.iopn-brand .iopn-brand__footer-menu a:focus,
+.iopn-brand .iopn-brand__campus-section a:hover,
+.iopn-brand .iopn-brand__campus-section a:focus {
+	text-decoration: underline;
+}
+
+.iopn-brand .iopn-brand__footer-campus {
+	padding: 40px 0;
+	background: var(--iopn-brand-blue);
+	color: #fff;
+}
+
+.iopn-brand .iopn-brand__footer-logo a {
+	display: inline-flex;
+	align-items: flex-start;
+	gap: 11px;
+	text-decoration: none;
+}
+
+.iopn-brand .iopn-brand__footer-logo .iopn-brand__block-i {
+	background: transparent;
+	padding: 0;
+	width: 22px;
+	height: 31px;
+}
+
+.iopn-brand .iopn-brand__footer-logo .iopn-brand__block-i-outline {
+	fill: var(--iopn-brand-blue);
+}
+
+.iopn-brand .iopn-brand__footer-logo .iopn-brand__wordmark {
+	margin-top: 10px;
+	color: #fff;
+}
+
+.iopn-brand .iopn-brand__campus-sections {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(208px, 1fr));
+	gap: 0 32px;
+	margin-top: 32px;
+}
+
+.iopn-brand .iopn-brand__footer-legal {
+	padding: 16px 0;
+	background: var(--il-blue-darker-1, #000033);
+	color: #fff;
+}
+
+.iopn-brand .iopn-brand__footer-legal .iopn-brand__inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	font: 400 16px/24px var(--iopn-brand-font);
+}
+
+/* Visible focus for everything in the hand-coded markup (WCAG 2.4.7 / 2.4.13). */
+.iopn-brand .iopn-brand__header a:focus-visible,
+.iopn-brand .iopn-brand__footer-unit a:focus-visible {
+	outline: 2px solid var(--iopn-brand-blue);
+	outline-offset: 2px;
+	background-color: var(--ilw-link--focus-background-color);
+	color: var(--iopn-brand-blue);
+}
+
+.iopn-brand .iopn-brand__footer-campus a:focus-visible,
+.iopn-brand .iopn-brand__footer-legal a:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+@media print {
+	.iopn-brand {
+		display: none;
+	}
+}

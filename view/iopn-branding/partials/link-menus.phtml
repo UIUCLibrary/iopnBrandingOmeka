@@ -1,0 +1,25 @@
+<?php
+/**
+ * The IOPN link columns.
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var array $brand
+ * @var string $variant 'toolkit' (inside ilw-footer) or 'static'
+ */
+$variant = isset($variant) ? $variant : 'static';
+?>
+<?php if ($brand['footerSections']): ?>
+    <div class="iopn-brand__footer-menus">
+        <?php foreach ($brand['footerSections'] as $index => $section): ?>
+            <?php $id = 'iopn-brand-' . $variant . '-menu-' . ($index + 1); ?>
+            <nav class="iopn-brand__footer-menu" aria-labelledby="<?php echo $id; ?>">
+                <h2 id="<?php echo $id; ?>"><?php echo $this->escapeHtml($section['label']); ?></h2>
+                <ul>
+                    <?php foreach ($section['links'] as $link): ?>
+                        <li><a href="<?php echo $this->escapeHtmlAttr($link['url']); ?>"><?php echo $this->escapeHtml($link['label']); ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </nav>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>

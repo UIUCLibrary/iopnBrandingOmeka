@@ -1,0 +1,41 @@
+<?php
+/**
+ * University footer, rendered as the last element inside <body> on every
+ * public page, after the active theme's own footer (which keeps the site's
+ * own footer content).
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var array $brand See IopnBranding\View\Helper\Branding::__invoke()
+ */
+?>
+<section class="iopn-brand iopn-brand--footer iopn-brand--<?php echo $this->escapeHtmlAttr($brand['mode']); ?>" aria-label="<?php echo $this->escapeHtmlAttr($this->translate('University of Illinois footer')); ?>">
+    <?php if ('toolkit' === $brand['mode']): ?>
+        <ilw-footer source="<?php echo $this->escapeHtmlAttr($brand['utmSource']); ?>">
+            <p slot="site-name"><a href="<?php echo $this->escapeHtmlAttr($brand['siteUrl']); ?>"><?php echo $this->escapeHtml($brand['siteName']); ?></a></p>
+
+            <?php if ($brand['socialLinks']): ?>
+                <nav slot="social" aria-label="<?php echo $this->escapeHtmlAttr($this->translate('Social media')); ?>">
+                    <ul>
+                        <?php foreach ($brand['socialLinks'] as $link): ?>
+                            <li><a href="<?php echo $this->escapeHtmlAttr($link['url']); ?>" data-service="<?php echo $this->escapeHtmlAttr(strtolower($link['label'])); ?>"><?php echo $this->escapeHtml($link['label']); ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </nav>
+            <?php endif; ?>
+
+            <?php if ($brand['address'] || $brand['email'] || $brand['phone']): ?>
+                <div slot="address"><?php echo $this->partial('iopn-branding/partials/contact.phtml', ['brand' => $brand]); ?></div>
+            <?php endif; ?>
+
+            <?php if (!$brand['cookieConsent']): ?>
+                <?php // Occupying the slot stops ilw-footer from loading the campus OneTrust banner. ?>
+                <span slot="cookies-button" hidden></span>
+            <?php endif; ?>
+
+            <?php echo $this->partial('iopn-branding/partials/link-menus.phtml', ['brand' => $brand, 'variant' => 'toolkit']); ?>
+        </ilw-footer>
+        <noscript><?php echo $this->partial('iopn-branding/partials/static-footer.phtml', ['brand' => $brand, 'idPrefix' => 'iopn-brand-noscript']); ?></noscript>
+    <?php else: ?>
+        <?php echo $this->partial('iopn-branding/partials/static-footer.phtml', ['brand' => $brand, 'idPrefix' => 'iopn-brand-static']); ?>
+    <?php endif; ?>
+</section>

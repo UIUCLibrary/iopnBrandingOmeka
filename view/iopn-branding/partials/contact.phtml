@@ -1,0 +1,39 @@
+<?php
+/**
+ * Contact details shared by the Toolkit footer's address slot and the
+ * hand-coded footer.
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var array $brand
+ */
+
+use IopnBranding\Settings;
+
+if (!$brand['address'] && !$brand['email'] && !$brand['phone']) {
+    return;
+}
+// Same shape as the Library's own footer (library.illinois.edu): address,
+// plain telephone number, then the Ask a Librarian link.
+$lines = [];
+if ($brand['address']) {
+    $lines[] = nl2br($this->escapeHtml($brand['address']), false);
+}
+if ($brand['email']) {
+    $lines[] = sprintf(
+        '<a href="mailto:%s">%s</a>',
+        $this->escapeHtmlAttr($brand['email']),
+        $this->escapeHtml($brand['email'])
+    );
+}
+if ($brand['phone']) {
+    $lines[] = $this->escapeHtml($brand['phone']);
+}
+if ($brand['useLibraryContact']) {
+    $lines[] = sprintf(
+        '<a href="%s">%s</a>',
+        $this->escapeHtmlAttr(Settings::LIBRARY_CONTACT_URL),
+        $this->escapeHtml($this->translate('Ask a Librarian!'))
+    );
+}
+?>
+<p><?php echo implode('<br>', $lines); ?></p>

@@ -1,0 +1,21 @@
+<?php
+/**
+ * Hand-coded university header: used in "static" mode and as the <noscript>
+ * fallback for the Toolkit's ilw-header.
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var array $brand See IopnBranding\View\Helper\Branding::__invoke()
+ */
+?>
+<header class="iopn-brand__header">
+    <div class="iopn-brand__inner iopn-brand__header-inner">
+        <a class="iopn-brand__illinois" href="<?php echo $this->escapeHtmlAttr($brand['illinoisHeaderUrl']); ?>" aria-label="<?php echo $this->translate('University of Illinois Urbana-Champaign'); ?>">
+            <span class="iopn-brand__block-i"><?php echo $this->partial('iopn-branding/partials/block-i.phtml'); ?></span>
+            <span class="iopn-brand__wordmark"><?php echo $this->partial('iopn-branding/partials/wordmark.phtml'); ?></span>
+        </a>
+        <div class="iopn-brand__identity">
+            <a class="iopn-brand__primary-unit" href="<?php echo $this->escapeHtmlAttr($brand['primaryUnitUrl']); ?>"><?php echo $this->escapeHtml($brand['primaryUnitName']); ?></a>
+            <a class="iopn-brand__site-name" href="<?php echo $this->escapeHtmlAttr($brand['siteUrl']); ?>"><?php if ($brand['siteMarkUrl']): ?><img class="iopn-brand__site-mark" src="<?php echo $this->escapeHtmlAttr($brand['siteMarkUrl']); ?>" alt="<?php echo $this->escapeHtmlAttr($brand['siteName']); ?>" width="103" height="30" decoding="async"><?php else: ?><?php echo $this->escapeHtml($brand['siteName']); ?><?php endif; ?></a>
+        </div>
+    </div>
+</header>

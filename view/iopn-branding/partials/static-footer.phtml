@@ -1,0 +1,72 @@
+<?php
+/**
+ * Hand-coded university footer: used in "static" mode and as the <noscript>
+ * fallback for the Toolkit's ilw-footer. Mirrors the brand's required
+ * structure: unit section, university section, then legal links with
+ * accessibility last.
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var array $brand
+ * @var string $idPrefix Prefix for element IDs, unique per rendering.
+ */
+$idPrefix = isset($idPrefix) ? $idPrefix : 'iopn-brand-static';
+?>
+<footer class="iopn-brand__footer">
+    <div class="iopn-brand__footer-unit">
+        <div class="iopn-brand__inner iopn-brand__footer-grid">
+            <div class="iopn-brand__footer-identity">
+                <p class="iopn-brand__footer-site-name"><a href="<?php echo $this->escapeHtmlAttr($brand['siteUrl']); ?>"><?php echo $this->escapeHtml($brand['siteName']); ?></a></p>
+
+                <?php if ($brand['socialLinks']): ?>
+                    <nav class="iopn-brand__social" aria-label="<?php echo $this->escapeHtmlAttr($this->translate('Social media')); ?>">
+                        <ul>
+                            <?php foreach ($brand['socialLinks'] as $link): ?>
+                                <li><a href="<?php echo $this->escapeHtmlAttr($link['url']); ?>" data-service="<?php echo $this->escapeHtmlAttr(strtolower($link['label'])); ?>"><?php echo $this->escapeHtml($link['label']); ?></a></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </nav>
+                <?php endif; ?>
+
+                <?php if ($brand['address'] || $brand['email'] || $brand['phone']): ?>
+                    <div class="iopn-brand__address"><?php echo $this->partial('iopn-branding/partials/contact.phtml', ['brand' => $brand]); ?></div>
+                <?php endif; ?>
+            </div>
+
+            <div class="iopn-brand__footer-links"><?php echo $this->partial('iopn-branding/partials/link-menus.phtml', ['brand' => $brand, 'variant' => "static"]); ?></div>
+        </div>
+    </div>
+
+    <div class="iopn-brand__footer-campus">
+        <div class="iopn-brand__inner">
+            <p class="iopn-brand__footer-logo">
+                <a href="<?php echo $this->escapeHtmlAttr($brand['illinoisFooterUrl']); ?>" aria-label="<?php echo $this->escapeHtmlAttr($this->translate('University of Illinois Urbana-Champaign')); ?>">
+                    <span class="iopn-brand__block-i"><?php echo $this->partial('iopn-branding/partials/block-i.phtml'); ?></span>
+                    <span class="iopn-brand__wordmark"><?php echo $this->partial('iopn-branding/partials/wordmark.phtml'); ?></span>
+                </a>
+            </p>
+            <?php if ($brand['campus']['sections']): ?>
+                <div class="iopn-brand__campus-sections">
+                    <?php foreach ($brand['campus']['sections'] as $index => $section): ?>
+                        <?php $id = $idPrefix . '-campus-' . ($index + 1); ?>
+                        <nav class="iopn-brand__campus-section" aria-labelledby="<?php echo $id; ?>">
+                            <h2 id="<?php echo $id; ?>"><?php echo $this->escapeHtml($section['label']); ?></h2>
+                            <ul>
+                                <?php foreach ($section['links'] as $link): ?>
+                                    <li><a href="<?php echo $this->escapeHtmlAttr($link['href']); ?>"><?php echo $this->escapeHtml($link['label']); ?></a></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </nav>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div class="iopn-brand__footer-legal">
+        <div class="iopn-brand__inner">
+            <a href="<?php echo $this->escapeHtmlAttr($brand['campus']['legal']['privacy']['href']); ?>"><?php echo $this->escapeHtml($brand['campus']['legal']['privacy']['label']); ?></a>
+            <a href="<?php echo $this->escapeHtmlAttr($brand['campus']['legal']['copyright']['href']); ?>"><?php echo $this->escapeHtml($brand['campus']['legal']['copyright']['label']); ?></a>
+            <a href="<?php echo $this->escapeHtmlAttr($brand['campus']['legal']['accessibility']['href']); ?>"><?php echo $this->escapeHtml($brand['campus']['legal']['accessibility']['label']); ?></a>
+        </div>
+    </div>
+</footer>

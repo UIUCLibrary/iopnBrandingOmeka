@@ -1,0 +1,30 @@
+<?php
+/**
+ * University header, rendered immediately after the opening <body> tag of
+ * every public page, ahead of the active theme's own header.
+ *
+ * In toolkit mode the Illinois Web Toolkit's ilw-header draws the block I,
+ * the wordmark and the layout, exactly as it does on illinois.edu. Its
+ * measurements come from the component's own grid rows and absolute
+ * positioning, so the module supplies only the unit and site names through
+ * the component's slots and leaves the rest to the component.
+ *
+ * Static mode, and the <noscript> fallback for toolkit mode, use the
+ * hand-coded markup in static-header.phtml, which copies the component's
+ * compact header.
+ *
+ * @var Laminas\View\Renderer\PhpRenderer $this
+ * @var array $brand See IopnBranding\View\Helper\Branding::__invoke()
+ */
+?>
+<section class="iopn-brand iopn-brand--header iopn-brand--<?php echo $this->escapeHtmlAttr($brand['mode']); ?>" aria-label="<?php echo $this->escapeHtmlAttr($this->translate('University of Illinois header')); ?>">
+    <?php if ('toolkit' === $brand['mode']): ?>
+        <ilw-header menu="none" source="<?php echo $this->escapeHtmlAttr($brand['utmSource']); ?>" compact>
+            <a slot="primary-unit" href="<?php echo $this->escapeHtmlAttr($brand['primaryUnitUrl']); ?>"><?php echo $this->escapeHtml($brand['primaryUnitName']); ?></a>
+            <a slot="site-name" href="<?php echo $this->escapeHtmlAttr($brand['siteUrl']); ?>"><?php if ($brand['siteMarkUrl']): ?><img class="iopn-brand__site-mark" src="<?php echo $this->escapeHtmlAttr($brand['siteMarkUrl']); ?>" alt="<?php echo $this->escapeHtmlAttr($brand['siteName']); ?>" width="103" height="30" decoding="async"><?php else: ?><?php echo $this->escapeHtml($brand['siteName']); ?><?php endif; ?></a>
+        </ilw-header>
+        <noscript><?php echo $this->partial('iopn-branding/partials/static-header.phtml', ['brand' => $brand]); ?></noscript>
+    <?php else: ?>
+        <?php echo $this->partial('iopn-branding/partials/static-header.phtml', ['brand' => $brand]); ?>
+    <?php endif; ?>
+</section>
