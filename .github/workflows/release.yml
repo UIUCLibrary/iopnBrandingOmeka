@@ -1,0 +1,77 @@
+name: Release
+
+# A tag such as v1.0.0 publishes IopnBranding-v1.0.0.tar.gz on a GitHub
+# release. The tarball is what ansible-nix pins (url + sha256) and what an
+# Omeka S administrator would unpack into modules/, so it is built only when
+# the tag and config/module.ini agree.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # tools/package.sh checks the tag against module.ini at the tagged
+          # commit.
+          fetch-depth: 0
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Run tests
+        run: php tests/run.php
+
+      - name: Build tarball
+        run: tools/package.sh "$GITHUB_REF_NAME" dist
+
+      - name: Check the tarball's shape
+        run: |
+          set -eu
+          file="dist/IopnBranding-$GITHUB_REF_NAME.tar.gz"
+          top=$(tar -tzf "$file" | cut -d/ -f1 | sort -u)
+          if [ "$top" != "IopnBranding" ]; then
+            echo "tarball must hold exactly one IopnBranding/ directory, got: $top" >&2
+            exit 1
+          fi
+          if ! tar -tzf "$file" | grep -qx 'IopnBranding/config/module.ini'; then
+            echo "tarball has no IopnBranding/config/module.ini" >&2
+            exit 1
+          fi
+          if tar -tzf "$file" | grep -qE '^IopnBranding/(tests|tools|\.github)/'; then
+            echo "tarball still contains development files" >&2
+            exit 1
+          fi
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file="dist/IopnBranding-$GITHUB_REF_NAME.tar.gz"
+          sha=$(cut -d' ' -f1 "$file.sha256")
+          notes=$(cat <<NOTES
+          Omeka S module, install into modules/IopnBranding.
+
+          - Release: $GITHUB_REF_NAME
+          - Tarball: IopnBranding-$GITHUB_REF_NAME.tar.gz
+          - sha256: $sha
+
+          Tested against the Omeka S version noted below; edit these notes to
+          record the exact core patch it was tested on.
+          NOTES
+          )
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag \
+              --title "$GITHUB_REF_NAME" --notes "$notes"
+          fi
