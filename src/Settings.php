@@ -92,8 +92,20 @@ LINKS;
 
     public const DEFAULT_SETTINGS = [
         'brandMode' => self::MODE_TOOLKIT,
-        // Themes that set html { font-size: 62.5% } shrink the Toolkit's rem-based text.
-        'staticThemes' => 'centerrow, centerrow-left, centerrow-right, centre, minimal, simple, newspaper, historical',
+        // Themes that shrink the root font size make the Toolkit's rem-based
+        // footer text render too small. At html { font-size: 10px } the Toolkit
+        // links come out at 11.25px instead of 18px, and nothing can raise them
+        // from outside, because rem always resolves against <html>. Those themes
+        // get the hand-built footer, which sizes in px.
+        //
+        // ksharp is the only theme measured doing this. Of the other Omeka
+        // themes, everything except centerrow and thedaily leaves the root at
+        // the default 16px; those two set 18px, which scales the Toolkit text up
+        // proportionally rather than breaking it. The list keeps the themes it
+        // had that still exist, and drops the names that never did (centre,
+        // minimal, simple, newspaper, historical, centerrow-left and
+        // centerrow-right are not published Omeka themes).
+        'staticThemes' => 'centerrow, ksharp',
         'useSiteTitle' => false,
         'siteName' => 'Illinois Open Publishing Network',
         'siteUrl' => 'https://iopn.library.illinois.edu/',

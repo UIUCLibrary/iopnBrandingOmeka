@@ -406,3 +406,28 @@ body > .iopn-brand--footer {
 		display: none;
 	}
 }
+
+/* ---------------------------------------------------------------------
+ * Make room for our header, not the theme's.
+ *
+ * freedom and lively pin their own header with position: fixed and compensate
+ * with padding-top on <body>. Our header is the first element in <body>, so it
+ * lands inside that reserved band: 161-167px down the page with the theme's
+ * header drawn over it.
+ *
+ * Both halves are needed, and testing showed neither works alone. Cancelling
+ * the padding alone moves our header to the top but leaves the theme's fixed
+ * header on top of it; un-fixing the theme header alone still leaves it below
+ * the reserved band. Together the page runs: our header, then the theme's own
+ * header, then the content.
+ *
+ * No theme is named. A theme that never reserved the band has no header
+ * element in <body> and is untouched.
+ * ------------------------------------------------------------------ */
+body:has(> .iopn-brand--header) {
+	padding-top: 0 !important;
+}
+
+body:has(> .iopn-brand--header) > header:not(.iopn-brand) {
+	position: static !important;
+}

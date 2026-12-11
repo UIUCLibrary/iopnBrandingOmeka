@@ -10,6 +10,7 @@
 namespace IopnBranding;
 
 use Laminas\Http\Client;
+use Laminas\Http\Request;
 use Throwable;
 
 class CampusFooter
@@ -134,14 +135,26 @@ class CampusFooter
     private function fetch()
     {
         try {
-            $response = $this->client->request('GET', self::API_URL, [
-                'connect_timeout' => 2,
-                'timeout' => 3,
-                'headers' => ['Accept' => 'application/json'],
-            ]);
+            $request = new Request();
+            $request->setUri(self::API_URL);
+            $request->getHeaders()->addHeaderLine('Accept', 'application/json');
+
+            $response = $this->client->send($request);
+
+            if (!$response->isSuccess()) {
+                error_log(sprintf(
+                    'iopnBranding: %s returned HTTP %d',
+                    self::API_URL,
+                    $response->getStatusCode()
+                ));
+
+                return null;
+            }
+
             return json_decode((string) $response->getBody(), true);
         } catch (Throwable $e) {
             error_log('iopnBranding: unable to fetch ' . self::API_URL . ': ' . $e->getMessage());
+
             return null;
         }
     }
