@@ -27,16 +27,26 @@ same Block I and wordmark artwork, and the same settings.
 
 ## Installation
 
-The module directory **must** be named `iopnBranding`. Omeka derives the module
-id and the default autoload path from the directory name, and a directory
-spelled differently is a different module. Note that this does **not** match the
-PHP namespace (`IopnBranding`): installing under `modules/IopnBranding` fails
-with `Class "IopnBranding\Settings" not found`, even though `Module.php`
-registers an explicit autoloader.
+Install into `modules/IopnBranding`: title case, matching the PHP namespace and
+Omeka's convention for module directories.
+
+The directory name is the module's **identity**, not a label. Omeka stores it as
+the id in the `module` table and uses it as the prefix on every setting, so the
+name is the primary key. That has two consequences:
+
+- **Renaming the directory on a live install is not a rename.** It registers as
+  a different module: the old row and its settings orphan, and a fresh copy
+  appears beside them. Decide the name before installing.
+- Pick it now and keep it. Changing it later means migrating settings.
+
+The module also loads correctly from any other spelling, because `Module.php`
+registers its own autoloader against `__DIR__ . '/src'`. That override is what
+makes an unusual directory name work; do not rely on it, since it exists only
+to cover this case.
 
 ```sh
 cd /path/to/omeka-s
-git clone https://github.com/UIUCLibrary/iopnBrandingOmeka.git modules/iopnBranding
+git clone https://github.com/UIUCLibrary/iopnBrandingOmeka.git modules/IopnBranding
 ```
 
 Then, as a **global administrator**: Modules → **IOPN Branding** → Install, then

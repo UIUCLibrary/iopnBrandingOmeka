@@ -2,7 +2,7 @@
 # Build a release tarball from a tag: tools/package.sh v1.0.0 [output-dir]
 #
 # Produces iopnBranding-<tag>.tar.gz and its .sha256. The tarball holds a
-# single top-level iopnBranding/ directory of runtime files.
+# single top-level IopnBranding/ directory of runtime files.
 #
 # The directory is lowerCamel and does NOT match the PHP namespace
 # (IopnBranding). That is deliberate: the module's getAutoloaderConfig points
@@ -20,7 +20,7 @@ set -eu
 
 tag=${1:?usage: tools/package.sh <tag> [output-dir]}
 outdir=${2:-dist}
-module=iopnBranding
+module=IopnBranding
 
 case "$tag" in
     v[0-9]*.[0-9]*.[0-9]*) ;;
