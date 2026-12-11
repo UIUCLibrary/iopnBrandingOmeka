@@ -11,6 +11,7 @@ use IopnBranding\View\Helper\Branding;
 use Laminas\EventManager\Event;
 use Laminas\EventManager\SharedEventManagerInterface;
 use Laminas\Http\PhpEnvironment\Response as PhpResponse;
+use Laminas\Loader\AutoloaderFactory;
 use Laminas\Mvc\Controller\AbstractController;
 use Laminas\Mvc\MvcEvent;
 use Laminas\ServiceManager\ServiceLocatorInterface;
@@ -79,6 +80,8 @@ class Module extends AbstractModule
 
     public function install(ServiceLocatorInterface $services): void
     {
+        $this->registerSelfAutoloader();
+
         /** @var SettingsStorage $storage */
         $storage = $services->get('Omeka\Settings');
         foreach (Settings::DEFAULT_SETTINGS as $name => $default) {
@@ -88,11 +91,51 @@ class Module extends AbstractModule
 
     public function uninstall(ServiceLocatorInterface $services): void
     {
+        $this->registerSelfAutoloader();
+
         /** @var SettingsStorage $storage */
         $storage = $services->get('Omeka\Settings');
         foreach (array_keys(Settings::DEFAULT_SETTINGS) as $name) {
             $storage->delete(Settings::key($name));
         }
+    }
+
+    /**
+     * Register this module's autoloader before install() or uninstall() uses
+     * any class from src/.
+     *
+     * Omeka does not do it for us. ModuleManagerFactory only calls
+     * require_once on a module's Module.php when its row is active, so a module
+     * that is being installed for the first time is never handed to Laminas's
+     * AutoloaderListener, which is the only caller of getAutoloaderConfig().
+     * Manager::getModuleObject() then falls back to a bare
+     * `new "<dir>\Module"`, and any reference to Settings, CampusFooter or
+     * ConfigForm from install() fails with "Class not found".
+     *
+     * Beware the false negative when testing this. If the module has been
+     * active at any point in the current process, the classes are already
+     * loaded and class_exists() says yes even though nothing would have
+     * registered the autoloader on a cold install. Reproduce on a fresh
+     * process and a fresh database, or you will conclude the bug is fixed.
+     *
+     * Registration is guarded because install() and uninstall() both call
+     * this, and AutoloaderFactory would otherwise stack a second StandardAutoloader
+     * on each call.
+     */
+    private function registerSelfAutoloader(): void
+    {
+        static $registered = false;
+        if ($registered) {
+            return;
+        }
+
+        $config = $this->getAutoloaderConfig();
+        if (!$config) {
+            return;
+        }
+
+        AutoloaderFactory::factory($config);
+        $registered = true;
     }
 
     /**
