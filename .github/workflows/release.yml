@@ -1,6 +1,6 @@
 name: Release
 
-# A tag such as v1.0.0 publishes iopnBranding-v1.0.0.tar.gz on a GitHub
+# A tag such as v1.0.0 publishes IopnBranding-v1.0.0.tar.gz on a GitHub
 # release. The tarball is what ansible-nix pins (url + sha256) and what an
 # Omeka S administrator would unpack into modules/, so it is built only when
 # the tag and config/module.ini agree.
@@ -36,17 +36,17 @@ jobs:
       - name: Check the tarball's shape
         run: |
           set -eu
-          file="dist/iopnBranding-$GITHUB_REF_NAME.tar.gz"
+          file="dist/IopnBranding-$GITHUB_REF_NAME.tar.gz"
           top=$(tar -tzf "$file" | cut -d/ -f1 | sort -u)
-          if [ "$top" != "iopnBranding" ]; then
-            echo "tarball must hold exactly one iopnBranding/ directory, got: $top" >&2
+          if [ "$top" != "IopnBranding" ]; then
+            echo "tarball must hold exactly one IopnBranding/ directory, got: $top" >&2
             exit 1
           fi
-          if ! tar -tzf "$file" | grep -qx 'iopnBranding/config/module.ini'; then
-            echo "tarball has no iopnBranding/config/module.ini" >&2
+          if ! tar -tzf "$file" | grep -qx 'IopnBranding/config/module.ini'; then
+            echo "tarball has no IopnBranding/config/module.ini" >&2
             exit 1
           fi
-          if tar -tzf "$file" | grep -qE '^iopnBranding/(tests|tools|\.github)/'; then
+          if tar -tzf "$file" | grep -qE '^IopnBranding/(tests|tools|\.github)/'; then
             echo "tarball still contains development files" >&2
             exit 1
           fi
@@ -56,13 +56,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          file="dist/iopnBranding-$GITHUB_REF_NAME.tar.gz"
+          file="dist/IopnBranding-$GITHUB_REF_NAME.tar.gz"
           sha=$(cut -d' ' -f1 "$file.sha256")
           notes=$(cat <<NOTES
-          Omeka S module, install into modules/iopnBranding.
+          Omeka S module, install into modules/IopnBranding.
 
           - Release: $GITHUB_REF_NAME
-          - Tarball: iopnBranding-$GITHUB_REF_NAME.tar.gz
+          - Tarball: IopnBranding-$GITHUB_REF_NAME.tar.gz
           - sha256: $sha
 
           Tested against the Omeka S version noted below; edit these notes to
