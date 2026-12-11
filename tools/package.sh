@@ -1,10 +1,17 @@
 #!/bin/sh
 # Build a release tarball from a tag: tools/package.sh v1.0.0 [output-dir]
 #
-# Produces IopnBranding-<tag>.tar.gz and its .sha256. The tarball holds a
-# single top-level IopnBranding/ directory of runtime files, which is what
-# Omeka S expects: the directory name is the module's identity, and it must
-# match the namespace and what the README's install line puts in modules/.
+# Produces iopnBranding-<tag>.tar.gz and its .sha256. The tarball holds a
+# single top-level iopnBranding/ directory of runtime files.
+#
+# The directory is lowerCamel and does NOT match the PHP namespace
+# (IopnBranding). That is deliberate: the module's getAutoloaderConfig points
+# at __DIR__ . '/src', so it loads from whatever directory it sits in, and
+# iopnBranding is the name it has always been installed under. A package
+# prefixed IopnBranding/ installs to a different directory, which Omeka treats
+# as a different module, and module:install then fails with
+# "Class "IopnBranding\Settings" not found".
+#
 # tests/, tools/ and .github/ are left out through .gitattributes.
 #
 # Built with git archive from the tagged commit, so the same tag always gives
@@ -13,7 +20,7 @@ set -eu
 
 tag=${1:?usage: tools/package.sh <tag> [output-dir]}
 outdir=${2:-dist}
-module=IopnBranding
+module=iopnBranding
 
 case "$tag" in
     v[0-9]*.[0-9]*.[0-9]*) ;;
