@@ -27,14 +27,16 @@ same Block I and wordmark artwork, and the same settings.
 
 ## Installation
 
-The module directory **must** be named `IopnBranding`. Omeka derives the module
-id and the default autoload path from the directory name. (`Module.php` also
-registers an explicit autoloader so a lower-case directory still works, but do
-not rely on it.)
+The module directory **must** be named `iopnBranding`. Omeka derives the module
+id and the default autoload path from the directory name, and a directory
+spelled differently is a different module. Note that this does **not** match the
+PHP namespace (`IopnBranding`): installing under `modules/IopnBranding` fails
+with `Class "IopnBranding\Settings" not found`, even though `Module.php`
+registers an explicit autoloader.
 
 ```sh
 cd /path/to/omeka-s
-git clone https://github.com/UIUCLibrary/iopnBrandingOmeka.git modules/IopnBranding
+git clone https://github.com/UIUCLibrary/iopnBrandingOmeka.git modules/iopnBranding
 ```
 
 Then, as a **global administrator**: Modules → **IOPN Branding** → Install, then
