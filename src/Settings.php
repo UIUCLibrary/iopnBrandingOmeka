@@ -19,30 +19,19 @@ use Omeka\Settings\Settings as SettingsStorage;
 class Settings
 {
     /**
-     * Prefix for this module's Omeka settings. This must stay constant: it
-     * keys the rows already in the database. Omeka lowercases setting ids on
-     * both read and write, so this value is case-immune and safe to keep
-     * pinned even when the module directory is spelled differently.
-     */
-    public const MODULE_ID = 'iopnBranding';
-
-    /**
-     * The module's real directory name, which is its identity to Omeka.
+     * The module's directory name, which is its identity to Omeka.
      *
-     * Modules live at <omeka>/modules/<name>/ and Omeka derives the module id
-     * from that directory. AssetUrl looks modules up by that id, so the value
-     * here must match the directory exactly, case included: a mismatch makes
-     * assetUrl() return null, and the stylesheet link is then rendered with an
-     * empty href. The page still renders, so the failure is silent, and every
-     * theme's own CSS then styles the header and footer unopposed.
+     * Omeka derives the module id from the directory. AssetUrl matches against
+     * that id, so this must agree with the directory exactly, case included:
+     * if it does not, assetUrl() returns null, the stylesheet link renders
+     * with an empty href, and every theme's own CSS then styles the header and
+     * footer unopposed. The page still renders, so the failure is silent.
      *
-     * Deriving it means the module cannot disagree with its own directory,
-     * whichever spelling it was unpacked under.
+     * The release tarball unpacks to IopnBranding/, so that is the spelling
+     * that matters. Omeka lowercases setting ids on read and write, so the
+     * setting prefix this also builds is unaffected by the case.
      */
-    public static function moduleId(): string
-    {
-        return basename(dirname(__DIR__));
-    }
+    public const MODULE_ID = 'IopnBranding';
 
     public const MODE_TOOLKIT = 'toolkit';
     public const MODE_STATIC = 'static';

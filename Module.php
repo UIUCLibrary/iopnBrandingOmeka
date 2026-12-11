@@ -196,7 +196,7 @@ class Module extends AbstractModule
         $view->headLink()->appendStylesheet(Settings::toolkitUrl('css'));
         $view->headScript()->appendFile(Settings::toolkitUrl('js'), 'module');
 
-        $view->headLink()->appendStylesheet($view->assetUrl('css/iopn-branding.css', Settings::moduleId()));
+        $view->headLink()->appendStylesheet($view->assetUrl('css/iopn-branding.css', Settings::MODULE_ID));
 
         foreach ($branding['faviconLinks'] as $href) {
             $type = strtolower(pathinfo($href, PATHINFO_EXTENSION));

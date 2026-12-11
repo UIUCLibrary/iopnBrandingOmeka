@@ -107,7 +107,7 @@ class Branding extends AbstractHelper
             'siteName' => $this->footerSiteName($site),
             'siteUrl' => $this->footerSiteUrl(),
             'siteMarkUrl' => $this->settings->get('showSiteMark')
-                ? $view->assetUrl('images/iopn-wordmark-color.svg', Settings::moduleId(), false, true, true)
+                ? $view->assetUrl('images/iopn-wordmark-color.svg', Settings::MODULE_ID, false, true, true)
                 : null,
             'primaryUnitName' => $this->settings->get('primaryUnitName'),
             'primaryUnitUrl' => $this->settings->get('primaryUnitUrl'),
@@ -194,7 +194,7 @@ class Branding extends AbstractHelper
             case Settings::FAVICON_ILLINOIS:
                 return [self::FAVICON_ILLINOIS_ICO, self::FAVICON_ILLINOIS_SVG];
             case Settings::FAVICON_IOPN:
-                return [$this->getView()->assetUrl('images/iopn-favicon-32x32.png', Settings::moduleId(), false, true, true)];
+                return [$this->getView()->assetUrl('images/iopn-favicon-32x32.png', Settings::MODULE_ID, false, true, true)];
         }
         return [];
     }
