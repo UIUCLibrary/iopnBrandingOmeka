@@ -18,7 +18,31 @@ use Omeka\Settings\Settings as SettingsStorage;
  */
 class Settings
 {
+    /**
+     * Prefix for this module's Omeka settings. This must stay constant: it
+     * keys the rows already in the database. Omeka lowercases setting ids on
+     * both read and write, so this value is case-immune and safe to keep
+     * pinned even when the module directory is spelled differently.
+     */
     public const MODULE_ID = 'iopnBranding';
+
+    /**
+     * The module's real directory name, which is its identity to Omeka.
+     *
+     * Modules live at <omeka>/modules/<name>/ and Omeka derives the module id
+     * from that directory. AssetUrl looks modules up by that id, so the value
+     * here must match the directory exactly, case included: a mismatch makes
+     * assetUrl() return null, and the stylesheet link is then rendered with an
+     * empty href. The page still renders, so the failure is silent, and every
+     * theme's own CSS then styles the header and footer unopposed.
+     *
+     * Deriving it means the module cannot disagree with its own directory,
+     * whichever spelling it was unpacked under.
+     */
+    public static function moduleId(): string
+    {
+        return basename(dirname(__DIR__));
+    }
 
     public const MODE_TOOLKIT = 'toolkit';
     public const MODE_STATIC = 'static';
